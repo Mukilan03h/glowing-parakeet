@@ -115,7 +115,7 @@ export class JarScene extends EventTarget {
     this.hovered = -1;
     this.selected = -1;
     this.scales = new Float32Array(0);
-    this.clock = new THREE.Clock();
+    this.clock = new THREE.Timer();
     this.running = false;
     this.lastInteraction = performance.now();
     this.lidLift = 0;
@@ -510,7 +510,7 @@ export class JarScene extends EventTarget {
   wake() {
     if (this.running || document.hidden) return;
     this.running = true;
-    this.clock.getDelta();
+    this.clock.update(); // discard the time spent asleep
     this.renderer.setAnimationLoop(() => this.#frame());
   }
 
@@ -584,8 +584,9 @@ export class JarScene extends EventTarget {
   }
 
   #frame() {
+    this.clock.update();
     const dt = Math.min(this.clock.getDelta(), 1 / 20);
-    const time = this.clock.elapsedTime;
+    const time = this.clock.getElapsed();
     this.monitor.sample(dt);
 
     // release pending drops once the lid has opened
