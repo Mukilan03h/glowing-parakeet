@@ -1,7 +1,8 @@
 # Memory Jar
 
-A private, **local-first** 3D memory jar built with Three.js. You drop moments into a glass jar, one jar per year. There is no cloud and no account, and devices sync **directly** with each other.
+A private, **local-first** 3D memory jar built with Three.js and React. You drop moments into a glass jar, one jar per year. There is no cloud and no account, and devices sync **directly** with each other.
 
+- **Editorial UI (v2)**: serif and sans type, an off-centre 3D hero, a year-in-review bento grid, a swipeable Relive stack and a labeled pairing stepper. It uses [React Bits](https://reactbits.dev) components (Dock, Stack, Stepper, BlurText, CountUp, SpotlightCard, ClickSpark, RubberSegment, SquishSwitch, SwipeToast, ShinyText). [docs/ui-review.md](docs/ui-review.md) explains the reasoning.
 - **3D jar in a Spline-inspired style**: pastel gradient sky, clay podium, glass with real refraction, pearlescent orbs that fall in through the lid and settle under physics. You can orbit it and shake it.
 - **Works on any device**: picks a quality tier at startup (high, medium or low) and steps down at runtime if frames drop. Rendering stops when nothing moves, which saves battery. Without WebGL it shows a 2D view. It is an installable PWA that works offline.
 - **Local-first storage**: IndexedDB with an append-only event log, field-level merging and deletion tombstones.
@@ -32,7 +33,11 @@ src/
   scene/JarScene.js   Three.js scene (jar, lid, orbs, sparkles, controls, adaptive quality)
   scene/physics.js    Spatial-hash sphere physics, sleeps when at rest
   scene/quality.js    Device tiering + runtime frame monitor
-  ui/*                Sheets: editor, list, devices/pairing, backup; QR render/scan
+  App.jsx             Shell: hero, year picker, dock, sheets, toasts
+  views/*             Composer, MemoryView, YearView (bento), Relive (stack), Devices (stepper), Backup
+  components/         JarStage (scene host), Hero, Sheet, Icon
+  components/reactbits/  React Bits components, copied unmodified (own license, see LICENSE.md there)
+  ui/*                Helpers: dates, image compression, QR render/scan
 ```
 
 ### Sync model

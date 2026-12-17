@@ -474,6 +474,12 @@ export class JarScene extends EventTarget {
     this.wake();
   }
 
+  /** Shift the jar on screen by a fraction of the viewport: x>0 moves it right, y>0 moves it down. */
+  setFraming(framing) {
+    this.framing = framing;
+    this.#resize();
+  }
+
   setTheme(name) {
     this.themeName = name;
     const t = THEMES[name] || THEMES.light;
@@ -486,6 +492,9 @@ export class JarScene extends EventTarget {
     this.bandMat.color.set(t.band);
     this.sparkleMat.uniforms.uColor.value.set(name === 'dark' ? '#d9ccff' : '#ffffff');
     this.scene.environmentIntensity = name === 'dark' ? 0.6 : 0.9;
+    // In the dark theme a faint inner glow keeps the empty glass reading as glass, not a dark bottle.
+    this.glassMat.emissive?.set(name === 'dark' ? '#3a2d6e' : '#000000');
+    if (this.glassMat.emissive) this.glassMat.emissiveIntensity = name === 'dark' ? 0.35 : 0;
     this.wake();
   }
 
@@ -647,6 +656,10 @@ export class JarScene extends EventTarget {
     // keep the jar framed on tall phones
     const portrait = h / w;
     this.camera.fov = portrait > 1.2 ? Math.min(58, 35 * Math.min(1.65, portrait * 0.82)) : 35;
+    // Framing shifts the jar on screen (e.g. right of a headline) without moving the orbit pivot.
+    const { x = 0, y = 0 } = this.framing || {};
+    if (x || y) this.camera.setViewOffset(w, h, -x * w, -y * h, w, h);
+    else this.camera.clearViewOffset();
     this.camera.updateProjectionMatrix();
     this.sparkleMat.uniforms.uPixel.value = h * this.renderer.getPixelRatio() * 0.0045;
     this.wake();
