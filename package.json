@@ -1,0 +1,34 @@
+{
+  "name": "memory-jar",
+  "version": "1.0.0",
+  "description": "Local-first, cloudless 3D Memory Jar (Three.js PWA) with peer-to-peer sync and ZIP backups",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mukilan03h/glowing-parakeet.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Mukilan03h/glowing-parakeet/issues"
+  },
+  "homepage": "https://github.com/Mukilan03h/glowing-parakeet#readme",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "vite": "^8.4.4"
+  },
+  "type": "module",
+  "private": true
+}
